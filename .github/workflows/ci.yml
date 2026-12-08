@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install jq and shellcheck
+        run: sudo apt-get update && sudo apt-get install -y jq shellcheck
+
+      # The plugin is POSIX sh, so lint it as such rather than as bash.
+      - name: Shellcheck
+        run: shellcheck --shell=sh bin/herdr-terminal tests/run.sh
+
+      - name: Manifest is valid TOML
+        run: python3 -c "import tomllib; tomllib.load(open('herdr-plugin.toml','rb'))"
+
+      # Against fixture snapshots with a stub herdr. No herdr server needed.
+      - name: Tests
+        run: ./tests/run.sh

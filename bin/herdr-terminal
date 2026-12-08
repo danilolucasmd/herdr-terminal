@@ -1,0 +1,46 @@
+#!/usr/bin/env sh
+# herdr-terminal: toggle a shell pane under the top-left pane of the focused
+# tab, VS Code style. No terminal in the tab opens one; any press while one is
+# open closes it, whichever pane has focus.
+#
+# Deps: herdr CLI + jq. POSIX sh.
+
+set -eu
+
+HERDR="${HERDR_BIN_PATH:-herdr}"
+LABEL="${HERDR_TERMINAL_LABEL:-terminal}"
+RATIO="${HERDR_TERMINAL_RATIO:-0.7}"
+
+snap=$("$HERDR" api snapshot | jq -c '.result.snapshot')
+
+# The terminal is found again by its pane label rather than a stored ID, so each
+# tab gets its own and it survives a herdr restart.
+plan=$(printf '%s' "$snap" | jq -r --arg label "$LABEL" '
+	.focused_tab_id as $tab
+	| ([.panes[] | select(.tab_id == $tab and .label == $label)][0].pane_id) as $term
+	| if $term then "close\t\($term)"
+	  else
+		([.layouts[] | select(.tab_id == $tab)][0].panes // []
+			| map(select(.rect.x == 0 and .rect.y == 0))[0].pane_id) as $left
+		| ([.panes[] | select(.pane_id == $left)][0] | .foreground_cwd // .cwd // "") as $cwd
+		| if $left then "open\t\($left)\t\($cwd)" else empty end
+	  end')
+
+[ -n "$plan" ] || exit 0
+
+action=$(printf '%s' "$plan" | cut -f1)
+pane=$(printf '%s' "$plan" | cut -f2)
+
+if [ "$action" = close ]; then
+	"$HERDR" pane close "$pane" >/dev/null
+	exit 0
+fi
+
+cwd=$(printf '%s' "$plan" | cut -f3)
+if [ -n "$cwd" ]; then
+	new=$("$HERDR" pane split "$pane" --direction down --ratio "$RATIO" --focus --cwd "$cwd")
+else
+	new=$("$HERDR" pane split "$pane" --direction down --ratio "$RATIO" --focus)
+fi
+new=$(printf '%s' "$new" | jq -r '.result.pane.pane_id')
+"$HERDR" pane rename "$new" "$LABEL" >/dev/null

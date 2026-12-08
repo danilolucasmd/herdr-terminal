@@ -1,0 +1,21 @@
+{
+  "name": "opens under the top-left pane, in its directory",
+  "snapshot": {
+    "focused_tab_id": "w1:t1",
+    "panes": [
+      {"pane_id": "w1:p1", "tab_id": "w1:t1", "cwd": "/home/u", "foreground_cwd": "/home/u/project"},
+      {"pane_id": "w1:p2", "tab_id": "w1:t1", "cwd": "/home/u"},
+      {"pane_id": "w1:p9", "tab_id": "w1:t2", "cwd": "/home/u", "label": "terminal"}
+    ],
+    "layouts": [
+      {"tab_id": "w1:t1", "panes": [
+        {"pane_id": "w1:p2", "rect": {"x": 157, "y": 0, "width": 85, "height": 63}},
+        {"pane_id": "w1:p1", "rect": {"x": 0, "y": 0, "width": 157, "height": 63}}
+      ]}
+    ]
+  },
+  "expected": [
+    "pane split w1:p1 --direction down --ratio 0.7 --focus --cwd /home/u/project",
+    "pane rename w1:pNEW terminal"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "opens without --cwd when herdr reports no directory",
+  "snapshot": {
+    "focused_tab_id": "w1:t1",
+    "panes": [{"pane_id": "w1:p1", "tab_id": "w1:t1"}],
+    "layouts": [
+      {"tab_id": "w1:t1", "panes": [
+        {"pane_id": "w1:p1", "rect": {"x": 0, "y": 0, "width": 242, "height": 63}}
+      ]}
+    ]
+  },
+  "expected": [
+    "pane split w1:p1 --direction down --ratio 0.7 --focus",
+    "pane rename w1:pNEW terminal"
+  ]
+}

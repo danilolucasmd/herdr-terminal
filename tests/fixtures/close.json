@@ -1,0 +1,19 @@
+{
+  "name": "closes the tab's terminal even when another pane has focus",
+  "snapshot": {
+    "focused_tab_id": "w1:t1",
+    "panes": [
+      {"pane_id": "w1:p1", "tab_id": "w1:t1", "cwd": "/home/u"},
+      {"pane_id": "w1:p3", "tab_id": "w1:t1", "cwd": "/home/u", "label": "terminal"},
+      {"pane_id": "w1:p2", "tab_id": "w1:t1", "cwd": "/home/u"}
+    ],
+    "layouts": [
+      {"tab_id": "w1:t1", "panes": [
+        {"pane_id": "w1:p1", "rect": {"x": 0, "y": 0, "width": 157, "height": 44}},
+        {"pane_id": "w1:p3", "rect": {"x": 0, "y": 44, "width": 157, "height": 19}},
+        {"pane_id": "w1:p2", "rect": {"x": 157, "y": 0, "width": 85, "height": 63}}
+      ]}
+    ]
+  },
+  "expected": ["pane close w1:p3"]
+}

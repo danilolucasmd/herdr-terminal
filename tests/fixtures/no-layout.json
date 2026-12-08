@@ -1,0 +1,5 @@
+{
+  "name": "does nothing when the focused tab has no layout",
+  "snapshot": {"focused_tab_id": "w1:t1", "panes": [], "layouts": []},
+  "expected": []
+}
