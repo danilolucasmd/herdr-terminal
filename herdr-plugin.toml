@@ -1,6 +1,6 @@
 id = "herdr-terminal"
 name = "Terminal"
-version = "0.1.0"
+version = "0.1.1"
 min_herdr_version = "0.7.0"
 description = "Ctrl+` toggles a shell pane under the left pane of the current tab, like VS Code's integrated terminal."
 platforms = ["linux", "macos"]
@@ -10,9 +10,3 @@ id = "toggle"
 title = "Toggle terminal"
 contexts = ["workspace"]
 command = ["sh", "bin/herdr-terminal"]
-
-[[keys.command]]
-key = "ctrl+backtick"
-type = "plugin_action"
-command = "herdr-terminal.toggle"
-description = "toggle terminal under the left pane"

@@ -40,6 +40,18 @@ herdr plugin install danilolucasmd/herdr-terminal --ref <tag> --yes
 
 </details>
 
+Then bind the key in your `~/.config/herdr/config.toml`. herdr does not read key bindings from a plugin's manifest, so this part is yours:
+
+```toml
+[[keys.command]]
+key = "ctrl+backtick"
+type = "plugin_action"
+command = "herdr-terminal.toggle"
+description = "Toggle terminal under the left pane"
+```
+
+Run `herdr server reload-config` or restart herdr to pick it up.
+
 ## How it works
 
 Each press reads `herdr api snapshot` once and looks at the focused tab:
@@ -57,7 +69,7 @@ The same toggle from the CLI:
 herdr plugin action invoke toggle --plugin herdr-terminal
 ```
 
-Rebind or drop the key by editing `[[keys.command]]` in [`herdr-plugin.toml`](./herdr-plugin.toml).
+Any key works: change `key` in the binding above.
 
 # Reference
 
@@ -70,6 +82,8 @@ Rebind or drop the key by editing `[[keys.command]]` in [`herdr-plugin.toml`](./
 | `HERDR_BIN_PATH` | `herdr` | The herdr binary to drive. |
 
 ## Troubleshooting
+
+**Ctrl+` does nothing at all.** Check the binding from [Install](#install) is in your own `config.toml`; one in the plugin's manifest is ignored.
 
 **Ctrl+` does nothing on a keyboard layout where ` is a dead key** (US international, ABNT2 and many European layouts). The chord starts an accent instead of reaching herdr. Make your terminal emulator send herdr the sequence it gets on a plain US layout, bound to the physical key. In Ghostty:
 
